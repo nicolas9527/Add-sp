@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Thêm sản phẩm</title>
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system;
+  background:linear-gradient(180deg,#eaf3ff,#f8fbff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+
+.card{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:28px;
+  padding:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+h2{
+  margin:0 0 12px;
+  font-size:22px;
+}
+
+.input{
+  width:100%;
+  height:56px;
+  border-radius:16px;
+  border:1px solid #ddd;
+  padding:0 16px;
+  font-size:16px;
+  margin-bottom:10px;
+}
+
+.btn{
+  width:100%;
+  height:56px;
+  border:none;
+  border-radius:18px;
+  background:linear-gradient(180deg,#3b82f6,#1d4ed8);
+  color:#fff;
+  font-weight:800;
+  font-size:16px;
+}
+
+.status{
+  margin-top:12px;
+  text-align:center;
+  font-weight:700;
+}
+
+.toast{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#111;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:999px;
+  opacity:0;
+  transition:.2s;
+}
+
+.toast.show{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>➕ Thêm sản phẩm</h2>
+
+  <input id="name" class="input" placeholder="Tên sản phẩm">
+  <input id="code" class="input" placeholder="Mã sản phẩm">
+
+  <button class="btn" onclick="add()">Lưu</button>
+
+  <div id="status" class="status"></div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbzKPsBBA09ClYBsqgLBcntRgH-q6oyGbaL0LwtIrbTQxS2hRJ5wE5xDiAODEG2TyRZKAg/exec";
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),1500);
+}
+
+async function add(){
+  const name = document.getElementById("name").value.trim();
+  const code = document.getElementById("code").value.trim();
+
+  if(!name || !code){
+    toast("Nhập đủ thông tin");
+    return;
+  }
+
+  try{
+    await fetch(API,{
+      method:"POST",
+      mode:"no-cors",
+      body: JSON.stringify({name,code})
+    });
+
+    toast("Đã lưu ✅");
+
+    document.getElementById("name").value="";
+    document.getElementById("code").value="";
+    document.getElementById("name").focus();
+
+  }catch{
+    toast("Lỗi kết nối ❌");
+  }
+}
+
+/* Enter để lưu */
+document.getElementById("code").addEventListener("keydown",e=>{
+  if(e.key==="Enter") add();
+});
+</script>
+
+</body>
+</html>
